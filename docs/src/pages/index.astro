@@ -1,0 +1,144 @@
+---
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Client Docs</title>
+    <style>
+      :root {
+        --gold: #ffd700;
+        --bg-start: #0f0f0f;
+        --bg-end: #1f1f1f;
+        --surface-start: #1a1a1a;
+        --surface-end: #2d2d2d;
+        --text: #ffffff;
+        --muted: #cccccc;
+        --border: rgba(255, 215, 0, 0.2);
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: linear-gradient(135deg, var(--surface-start), var(--surface-end));
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(10px);
+      }
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      .brand {
+        display: flex; align-items: center; gap: .5rem; color: var(--gold); font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand svg { filter: drop-shadow(0 2px 6px rgba(255,215,0,.35)); }
+      .brand span { font-size: 1.1rem; }
+      .nav a { color: var(--text); text-decoration: none; padding: .5rem .9rem; border-radius: 8px; }
+      .nav a:hover { background: rgba(255,215,0,.15); color: var(--gold); box-shadow: 0 8px 24px rgba(255,215,0,.2); }
+      .hero {
+        background: linear-gradient(135deg, var(--surface-start), var(--surface-end));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 1.25rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+      h1 { color: var(--gold); font-size: 2.25rem; margin: 0 0 .75rem; letter-spacing: -0.02em; }
+      p.lead { color: var(--muted); margin: 0 0 1.25rem; line-height: 1.6; }
+      .grid { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+      .sidebar { position: sticky; top: 80px; align-self: start; }
+      .card { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+      .toc a { display:block; color: var(--muted); text-decoration: none; padding: .5rem .5rem; border-radius: 8px; }
+      .toc a:hover { color: var(--gold); background: rgba(255,215,0,.08); }
+      .content h2 { color: var(--gold); margin: 1.5rem 0 .75rem; }
+      .content p, .content li { color: var(--muted); line-height: 1.75; }
+      code { background: rgba(255,255,255,.05); border: 1px solid var(--border); padding: .15rem .35rem; border-radius: 6px; }
+      pre { background: rgba(255,255,255,.05); border: 1px solid var(--border); padding: 1rem; border-radius: 12px; overflow: auto; }
+      .footer { color: var(--muted); text-align: center; padding: 2rem 0; border-top: 1px solid rgba(255,255,255,.05); margin-top: 2rem; }
+      @media (max-width: 900px){ .grid{ grid-template-columns: 1fr; } .sidebar{ position: relative; top: 0; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>X Client Docs</span>
+        </div>
+        <nav class="nav">
+          <a href="/">Back to site</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Documentation</h1>
+        <p class="lead">Guides and API references for building modules with X Client. This documentation matches the app’s dark gold aesthetic.</p>
+      </section>
+
+      <div class="grid">
+        <aside class="sidebar">
+          <div class="card toc">
+            <strong style="color:var(--gold)">Getting Started</strong>
+            <a href="#install">Installation</a>
+            <a href="#structure">Project Structure</a>
+            <a href="#modules">Writing Modules</a>
+            <a href="#api">Client API</a>
+          </div>
+        </aside>
+        <article class="content">
+          <div id="install">
+            <h2>Installation</h2>
+            <p>Install the docs locally and start editing pages under <code>docs/src/pages</code>. The site builds into the main app’s <code>public/docs</code> so it’s served at <code>/docs</code>.</p>
+            <pre><code>cd docs
+npm install
+npm run dev</code></pre>
+          </div>
+
+          <div id="structure">
+            <h2>Project Structure</h2>
+            <pre><code>docs/
+  astro.config.mjs
+  package.json
+  src/
+    pages/
+      index.astro</code></pre>
+          </div>
+
+          <div id="modules">
+            <h2>Writing Modules</h2>
+            <p>Document how to create, register, and test modules. Add pages under <code>src/pages</code> or a <code>src/content</code> collection for MD/MDX later.</p>
+          </div>
+
+          <div id="api">
+            <h2>Client API</h2>
+            <p>List exported hooks and utilities with examples. Expand this section into separate pages as the surface grows.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="footer">© {new Date().getFullYear()} X Client</div>
+    </main>
+  </body>
+  </html>
+
